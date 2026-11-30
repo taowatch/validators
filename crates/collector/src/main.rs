@@ -61,7 +61,7 @@ async fn main() -> Result<()> {
     let database_url = std::env::var("DATABASE_URL").expect("DATABASE_URL");
     let pool = db::connect(&database_url).await?;
 
-    let mut live = Pool::new(env_list("RPC_URLS", "wss://entrypoint-finney.opentensor.ai:443"));
+    let mut live = Pool::new(env_list("RPC_URLS", "ws://lite-finney.opentensor.xyz:9944"));
     let mut archive = Pool::new(env_list(
         "ARCHIVE_URLS",
         "wss://bittensor-finney.api.onfinality.io/public-ws,wss://archive.chain.opentensor.ai:443",

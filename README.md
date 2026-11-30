@@ -59,7 +59,7 @@ They only add tables and columns, so rolling back to an older image is safe: it 
 | `POSTGRES_PASSWORD` | required | Database password |
 | `IMAGE` | `ghcr.io/taowatch/validators:latest` | Image for `api` and `collector` |
 | `WEB_BIND` / `WEB_PORT` | `127.0.0.1` / `8080` | Where the web UI and API are published |
-| `RPC_URLS` | `wss://entrypoint-finney.opentensor.ai:443` | Live nodes for head snapshots, comma-separated |
+| `RPC_URLS` | `ws://lite-finney.opentensor.xyz:9944` | Live nodes for head snapshots, comma-separated |
 | `ARCHIVE_URLS` | onfinality, opentensor archive | Archive nodes for backfill and history gaps |
 | `INTERVAL_SECS` | `3600` | Snapshot cadence |
 | `BACKFILL_DAYS` | `30` | Days of history to backfill and keep. The UI follows it: 90 adds the 90D window, 180 adds 180D, 365 adds 365D |

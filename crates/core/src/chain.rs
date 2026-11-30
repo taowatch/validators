@@ -152,7 +152,13 @@ pub struct Chain {
 
 impl Chain {
     pub async fn connect(url: &str) -> Result<Self> {
-        let rpc = subxt_rpcs::RpcClient::from_url(url).await.with_context(|| format!("connect {url}"))?;
+        // Plain `ws://` is allowed for trusted nodes (e.g. a lite node on a private port).
+        let rpc = if url.starts_with("ws://") {
+            subxt_rpcs::RpcClient::from_insecure_url(url).await
+        } else {
+            subxt_rpcs::RpcClient::from_url(url).await
+        }
+        .with_context(|| format!("connect {url}"))?;
         let backend = LegacyBackend::<SubstrateConfig>::builder().storage_page_size(PAGE_SIZE).build(rpc.clone());
         let api = OnlineClient::<SubstrateConfig>::from_backend(Arc::new(backend)).await?;
         Ok(Self { api, rpc, url: url.to_string() })

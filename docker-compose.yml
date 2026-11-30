@@ -63,7 +63,7 @@ services:
     environment:
       <<: *env
       # Comma-separated; the next endpoint is used when one fails or rate-limits.
-      RPC_URLS: ${RPC_URLS:-wss://entrypoint-finney.opentensor.ai:443}
+      RPC_URLS: ${RPC_URLS:-ws://lite-finney.opentensor.xyz:9944}
       ARCHIVE_URLS: ${ARCHIVE_URLS:-wss://bittensor-finney.api.onfinality.io/public-ws,wss://archive.chain.opentensor.ai:443}
       INTERVAL_SECS: ${INTERVAL_SECS:-3600}
       BACKFILL_DAYS: ${BACKFILL_DAYS:-30}
