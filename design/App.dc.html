@@ -1160,7 +1160,7 @@ class Component extends DCLogic {
       sumKicker = '';
       sumTitle = cur.name;
       sumStats = [
-        { label: 'Best APY · 30D', value: pct(cur.best, 1), sub: 'paid in alpha', color: accent, tip: 'Median of the top 3 validators here', faq: '/faq#best' },
+        { label: 'Benchmark APY · 30D', value: pct(cur.best, 1), sub: 'median of top 3, in alpha', color: accent, tip: 'Median of the top 3 validators here', faq: '/faq#best' },
         { label: 'Net in τ · 30D', value: sgn(cur.net30, 1), sub: 'best validator, rewards + price', color: cur.net30 == null ? '#A9B4C2' : cur.net30 >= 0 ? accent : '#FF8A80', tip: 'What staking with the best validator here returned in τ over 30 days, not annualized', faq: '/faq#net' },
         { label: 'Alpha price · 30D', value: sgn(cur.dp30, 1), sub: 'same for every validator here', color: '#A9B4C2', tip: 'Change of this alpha against τ. Not caused by validators.', faq: '/faq#price' },
         { label: 'Validators', value: fmtInt(cur.nv), sub: 'with 10 τ or more', color: '#E6EDF3', tip: '' },
@@ -1174,7 +1174,7 @@ class Component extends DCLogic {
       sumKicker = 'Root';
       sumTitle = 'Root network';
       sumStats = [
-        { label: 'Best APY · 30D', value: pct(D.root.bench, 2), sub: 'in τ, after fees', color: accent, tip: 'Median of the top 3 root validators', faq: '/faq#best' },
+        { label: 'Benchmark APY · 30D', value: pct(D.root.bench, 2), sub: 'median of top 3, after fees', color: accent, tip: 'Median of the top 3 root validators', faq: '/faq#best' },
         { label: 'Graded validators', value: fmtInt(graded), sub: 'of ' + fmtInt(D.root.rows.length), color: '#E6EDF3', tip: '1,000 τ or more and 21+ days of history', faq: '/faq#ungraded' },
       ];
     }
