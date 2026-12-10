@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     cargo build --release --locked --bin api --bin collector \
  && cp target/release/api target/release/collector /usr/local/bin/
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates \
  && adduser -S -D -H -u 10001 vr
 COPY --from=build /usr/local/bin/api /usr/local/bin/collector /usr/local/bin/
